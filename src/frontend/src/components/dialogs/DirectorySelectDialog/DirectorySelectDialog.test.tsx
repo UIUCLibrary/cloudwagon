@@ -61,7 +61,8 @@ describe('DirectorySelectDialog', ()=>{
       return Promise.resolve(data)
     }
     const handleClose = jest.fn()
-    await waitFor(()=>render(<DirectorySelectDialog show={true} onClose={handleClose} startingPath={'/'} fetchingFunction={fetchingFunction}/>))
+    render(<DirectorySelectDialog show={true} onClose={handleClose} startingPath={'/'}
+                                  fetchingFunction={fetchingFunction}/>)
     await waitFor(()=>fireEvent.click(screen.getByTestId('CloseIcon')))
     expect(handleClose).toHaveBeenCalled()
   })
@@ -89,12 +90,15 @@ describe('DirectorySelectDialog', ()=>{
       }
       return Promise.resolve(data)
     }
-    await waitFor(()=>render(
-        <DirectorySelectDialog show={true} startingPath={'/'} onRejected={handleRejected} fetchingFunction={fetchingFunction}/>
-    ))
+    render(
+        <DirectorySelectDialog show={true} startingPath={'/'} onRejected={handleRejected}
+                               fetchingFunction={fetchingFunction}/>
+    )
     // const errorConsole = jest.spyOn(console, 'error').mockImplementation(() => {});
-    await waitFor(()=>fireEvent.click(screen.getByRole('button', {name: 'Cancel'})))
-    expect(handleRejected).toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', {name: 'Cancel'}))
+    await waitFor(()=> {
+      expect(handleRejected).toHaveBeenCalled()
+    })
   })
   test('render data', async ()=>{
     const fetchingFunction = (path: string): Promise<IAPIDirectoryContents> => {
@@ -227,7 +231,7 @@ describe('DirectorySelectDialog', ()=>{
           ]
         })
       }
-      await waitFor(()=>render(<DirectorySelectDialog show={true} startingPath={null} ref={ref} fetchingFunction={fetchingFunction}/>))
+      render(<DirectorySelectDialog show={true} startingPath={null} ref={ref} fetchingFunction={fetchingFunction}/>)
       await waitFor(()=>expect(ref.current.selectedPath).toBeNull())
       expect(errorConsole).toHaveBeenCalled()
     })
@@ -254,12 +258,9 @@ describe('DirectorySelectDialog', ()=>{
         })
       }
       const ref = createRef<FileSystemSelectDialogRef>()
-      await waitFor(()=>{
-
-        render(
-            <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
-        )
-      })
+      render(
+          <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
+      )
       await waitFor(()=>expect(ref.current.selectedPath).toBe('/some_path'))
     })
     test('cwd is is based on the value', async ()=>{
@@ -286,12 +287,9 @@ describe('DirectorySelectDialog', ()=>{
         return Promise.resolve(data)
       }
       const ref = createRef<FileSystemSelectDialogRef>()
-      await waitFor(()=>{
-
-        render(
-            <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
-        )
-      })
+      render(
+          <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
+      )
       await waitFor(()=>expect(ref.current.currentPath).toBe('/some_path'))
 
     })
