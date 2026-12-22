@@ -34,7 +34,7 @@ describe('DirectorySelectDialog', ()=>{
       }
       return Promise.resolve(data)
     }
-    await waitFor(()=>render(<DirectorySelectDialog show={true} startingPath={'/'} fetchingFunction={fetchingFunction}/>))
+    render(<DirectorySelectDialog show={true} startingPath={'/'} fetchingFunction={fetchingFunction}/>)
     await waitFor(()=>expect(screen.getByRole('heading', {name: 'Select a Directory'})).toBeVisible())
   })
   test('handleClose is called when clicked the x in top', async ()=>{
