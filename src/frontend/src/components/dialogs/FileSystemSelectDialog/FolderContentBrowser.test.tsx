@@ -55,11 +55,11 @@ describe('handleBrowserInvalidSelection', ()=>{
         path: '/'
     }
     test('defaults does not throw an error', ()=>{
-        expect(()=>handleBrowserInvalidSelection(row)).not.toThrowError()
+        expect(()=>handleBrowserInvalidSelection(row)).not.toThrow()
     })
     test('calls callback if passed to function', ()=>{
         const handler = jest.fn();
         handleBrowserInvalidSelection(row, handler)
-        expect(handler).toBeCalled()
+        expect(handler).toHaveBeenCalled()
     })
 })

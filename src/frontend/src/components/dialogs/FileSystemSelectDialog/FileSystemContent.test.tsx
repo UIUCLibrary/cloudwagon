@@ -70,7 +70,7 @@ describe('FileSystemContent', ()=>{
     const dummyRow = screen.getByRole('row', {name: "dummy Directory"})
     fireEvent.click(dummyRow)
     fireEvent.dblClick(dummyRow)
-    expect(handleItemAccepted).toBeCalledWith(files[0])
+    expect(handleItemAccepted).toHaveBeenCalledWith(files[0])
   })
   test('test item sellected callback', ()=>{
     const files: IFile[] = [
@@ -92,7 +92,7 @@ describe('FileSystemContent', ()=>{
     )
     const dummyRow = screen.getByRole('row', {name: "dummy Directory"})
     fireEvent.click(dummyRow)
-    expect(handleItemSelected).toBeCalledWith(files[0])
+    expect(handleItemSelected).toHaveBeenCalledWith(files[0])
   })
   test('select row', ()=>{
     const files: IFile[] = [

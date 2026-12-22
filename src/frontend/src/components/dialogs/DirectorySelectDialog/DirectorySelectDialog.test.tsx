@@ -63,7 +63,7 @@ describe('DirectorySelectDialog', ()=>{
     const handleClose = jest.fn()
     await waitFor(()=>render(<DirectorySelectDialog show={true} onClose={handleClose} startingPath={'/'} fetchingFunction={fetchingFunction}/>))
     await waitFor(()=>fireEvent.click(screen.getByTestId('CloseIcon')))
-    expect(handleClose).toBeCalled()
+    expect(handleClose).toHaveBeenCalled()
   })
   test('onRejected called when clicked cancel', async ()=>{
     const handleRejected = jest.fn()
@@ -94,7 +94,7 @@ describe('DirectorySelectDialog', ()=>{
     ))
     // const errorConsole = jest.spyOn(console, 'error').mockImplementation(() => {});
     await waitFor(()=>fireEvent.click(screen.getByRole('button', {name: 'Cancel'})))
-    expect(handleRejected).toBeCalled()
+    expect(handleRejected).toHaveBeenCalled()
   })
   test('render data', async ()=>{
     const fetchingFunction = (path: string): Promise<IAPIDirectoryContents> => {

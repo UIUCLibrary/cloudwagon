@@ -10,7 +10,7 @@ describe('useDirectoryContents', ()=>{
         test('when not active, fetchingFunction is not called', ()=>{
             const fetchFunction = jest.fn()
             renderHook(()=>useDirectoryContents('/', false, fetchFunction))
-            expect(fetchFunction).not.toBeCalled()
+            expect(fetchFunction).not.toHaveBeenCalled()
         })
     })
     describe('fetching', ()=>{

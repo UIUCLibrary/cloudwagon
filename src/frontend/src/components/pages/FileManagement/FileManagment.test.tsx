@@ -77,7 +77,7 @@ describe("BreadCrumbRouteLink", ()=>{
         </BrowserRouter>
     )
     fireEvent.click(screen.getByText(testPath))
-    expect(onClick).toBeCalled()
+    expect(onClick).toHaveBeenCalled()
   })
 })
 
@@ -102,7 +102,7 @@ describe('DisplayDirectoryItemAsRouteLink', ()=>{
             </BrowserRouter>
         )
         fireEvent.click(screen.getByText("path/"))
-        expect(onClick).toBeCalledWith("/mypath")
+        expect(onClick).toHaveBeenCalledWith("/mypath")
       })
     })
     const testFolders: [

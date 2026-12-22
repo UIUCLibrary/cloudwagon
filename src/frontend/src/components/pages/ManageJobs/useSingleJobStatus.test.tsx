@@ -15,6 +15,6 @@ describe('useSingleJobStatus', ()=>{
 
     test('null job id does not make any request', ()=>{
         renderHook(()=>useSingleJobStatus(null))
-        expect(axios.get).not.toBeCalled()
+        expect(axios.get).not.toHaveBeenCalled()
     })
 })
