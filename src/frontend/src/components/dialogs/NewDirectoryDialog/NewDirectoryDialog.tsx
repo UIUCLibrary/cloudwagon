@@ -1,6 +1,6 @@
 import {NewDirectoryDialogProps} from './NewDirectoryDialog.types';
 import {KeyboardEventHandler, useRef, useState} from 'react';
-import {TextFieldProps} from '@mui/material/TextField/TextField';
+import {TextFieldProps} from '@mui/material/TextField';
 import Zoom from '@mui/material/Zoom';
 import DialogTitle from '@mui/material/DialogTitle';
 import Alert from '@mui/material/Alert';

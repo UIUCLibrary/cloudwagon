@@ -1,5 +1,5 @@
 import {forwardRef, Ref, useRef, useState} from 'react';
-import {TextFieldProps} from '@mui/material/TextField/TextField';
+import {TextFieldProps} from '@mui/material/TextField';
 import FormControl from '@mui/material/FormControl';
 import {
     DirectorySelectDialog,
