@@ -8,7 +8,7 @@ import {
 } from '@mui/x-data-grid';
 import {
   GridRenderCellParams
-} from '@mui/x-data-grid/models/params/gridCellParams';
+} from '@mui/x-data-grid';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import Box from '@mui/material/Box';
 import PortraitOutlinedIcon from '@mui/icons-material/PortraitOutlined';
