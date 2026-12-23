@@ -3,7 +3,7 @@ import {IFile} from '../../widgets';
 import {
   DataGrid, GridCellParams,
   GridColDef, GridRowClassNameParams,
-  GridRowParams,
+  GridRowParams, GridTreeNode,
   GridValidRowModel
 } from '@mui/x-data-grid';
 import {
@@ -88,7 +88,7 @@ interface FileSystemContentProps {
   onDoubleClick?: (item: IFile)=> void
 }
 
-const directoryAreOnlyEnabled = (params:  GridCellParams<IFile, GridValidRowModel>, filter?: (arg0: IFile)=>boolean): string=>{
+const directoryAreOnlyEnabled = (params:  GridCellParams<GridValidRowModel, IFile, GridValidRowModel, GridTreeNode>, filter?: (arg0: IFile)=>boolean): string=>{
   if (params.field === 'name') {
     if (params.row.type !== "Directory"){
       if(filter){
@@ -212,7 +212,7 @@ export const FolderContentBrowser = forwardRef(({loading, folderContent, itemSel
                 color: "text.primary",
               },
             }}
-            getCellClassName={(params:  GridCellParams<IFile, GridValidRowModel>): string=>{
+            getCellClassName={(params: GridCellParams<GridValidRowModel, IFile, GridValidRowModel, GridTreeNode>):string =>{
               return directoryAreOnlyEnabled(params, itemSelectionFilter)
             }}
             getRowClassName={fileRowClass}
