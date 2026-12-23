@@ -26,7 +26,7 @@ export default function FileManagementPage(props: FileManagementPageProps){
         navigate(newUrl)
     }, [navigate, pwd])
 
-    return (
+    return pwd ? (
         <>
             <FileManager
                 path={pwd}
@@ -35,5 +35,5 @@ export default function FileManagementPage(props: FileManagementPageProps){
                 BreadCrumbComponent={BreadCrumbRouteLink}
             />
         </>
-    )
+    ): <></>
 }

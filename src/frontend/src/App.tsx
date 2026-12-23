@@ -104,7 +104,7 @@ export function SpeedwagonApp({tab}: ISpeedwagonApp) {
     const hook = useSSE<JobStatus[]>('/api/jobsSSE');
     return {...hook, ...{data: hook.data ? hook.data : []}}
   }
-  const handleNewMessage = useCallback((message: string, level: MessageStatusLevel)=>{
+  const handleNewMessage = useCallback((message: string, level?: MessageStatusLevel)=>{
       setNotificationMessage({message: message, level: level || "info"})
       setNotificationVisible(true)
   }, [notificationMessage, notificationVisible])
@@ -123,7 +123,7 @@ export function SpeedwagonApp({tab}: ISpeedwagonApp) {
               onStatusMessage={handleNewMessage}
               workflowName={searchParams.get('workflow')}
               onWorkflowChanged={handleWorkflowChange}
-              onJobSubmitted={(data)=>{
+              onJobSubmitted={(data: any)=>{
                 navigate(`/manageJobs?jobId=${data['metadata']['id']}`)
               }}
               useWorkflowsListHook={useWorkflowList}
@@ -136,7 +136,7 @@ export function SpeedwagonApp({tab}: ISpeedwagonApp) {
       navigation: '/manageJobs',
       pageWidget: <ManageJobs
             onStatusMessage={handleNewMessage}
-            jobId={searchParams.get('jobId')}
+            jobId={searchParams.get('jobId') ?? undefined}
             useAllJobsStatusHook={useJobsStatus}
             useSingleJobStatusHook={useSingleJobStatus}
         />

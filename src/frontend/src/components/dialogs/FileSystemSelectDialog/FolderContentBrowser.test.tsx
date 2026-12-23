@@ -43,7 +43,7 @@ describe('onlyCurrentAndParentsFolders', ()=>{
             () => {return false}
         ]
         ])('%s is %s', (item, expectedResult: boolean, itemSelectionFilter?)=>{
-        expect(itemIsSelectable(item, itemSelectionFilter)).toEqual(expectedResult)
+        expect(itemIsSelectable(item, itemSelectionFilter ?? undefined)).toEqual(expectedResult)
     })
 })
 

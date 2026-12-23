@@ -3,6 +3,6 @@ export interface IJobProgressDialog {
   logs?: string
   currentTaskDescription?: string
   show: boolean
-  progress: number
+  progress: number | null
   onClose?: () => void
 }

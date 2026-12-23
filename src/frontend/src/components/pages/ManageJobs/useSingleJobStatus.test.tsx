@@ -10,7 +10,8 @@ describe('useSingleJobStatus', ()=>{
 
     test('null job id returns empty logs', ()=>{
         const {result}= renderHook(()=>useSingleJobStatus(null))
-        expect(result.current.data.logs).toEqual([])
+        expect(result.current.data).not.toBeNull();
+        expect(result.current.data!.logs).toEqual([])
     })
 
     test('null job id does not make any request', ()=>{

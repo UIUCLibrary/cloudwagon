@@ -105,7 +105,7 @@ describe('useDirectoryContents', ()=>{
             )
             const {result} = renderHook(()=>useDirectoryContents('/', true, fetchFunction))
             expect(result.current.error).not.toBeNull()
-            expect(result.current.error.message).toEqual('something bad happened')
+            expect(result.current.error!.message).toEqual('something bad happened')
         })
     })
 })

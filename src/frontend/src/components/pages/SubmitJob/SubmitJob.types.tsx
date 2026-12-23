@@ -19,8 +19,8 @@ interface IUseWorkflowListHookData {
 export interface SubmitJobProps extends PageProps{
   workflowName? : string | null
   onWorkflowChanged?: (workflowName: string)=>void
-  onJobSubmitted?: (IData)=>void
-  useWorkflowMetadataHook: (Workflow)=>IUseWorkflowMetadataHookData
+  onJobSubmitted?: (arg0: IData)=>void
+  useWorkflowMetadataHook: (arg0: Workflow |null)=>IUseWorkflowMetadataHookData
   useWorkflowsListHook: ()=>IUseWorkflowListHookData
 }
 

@@ -4,7 +4,7 @@ export interface BreadCrumbComponentProps {
   display: string,
   path: string,
   // key: React.Key,
-  onClick: (path)=>void
+  onClick: (arg0: string)=>void
 }
 
 export interface IFileNode{
@@ -21,18 +21,18 @@ export interface IAPIRequest{
 export interface DisplayItem2Props {
   file: IFileNode,
   pwd: string,
-  onClick: (string)=>void
+  onClick: (arg0: string)=>void
 }
 export interface FileManagerProps {
   path: string
   DirectoryItem?: FC<DisplayItem2Props>
   BreadCrumbComponent?: FC<BreadCrumbComponentProps>
-  resourceGetter? : (str) => Promise<IAPIRequest>
+  resourceGetter? : (arg0: string) => Promise<IAPIRequest>
 }
 
 export interface BreadCrumbProps {
   path: string
-  onClick?: (string)=>void
+  onClick?: (arg0: string)=>void
   BreadCrumbComponent: FC<BreadCrumbComponentProps>
 }
 
@@ -44,7 +44,7 @@ export interface ErrorBlockProps {
 export interface ListOfFilesProps {
   files: IFileNode[],
   pwd: string,
-  onClick: (string)=>void
+  onClick: (arg0: string)=>void
   DisplayDirectoryItemWidget: FC<DisplayItem2Props>
   // DisplayDirectoryItemWidget: FC<DisplayItemProps>
 }

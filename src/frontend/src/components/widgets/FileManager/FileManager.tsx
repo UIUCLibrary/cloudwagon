@@ -33,8 +33,8 @@ import {
   FileManagerProps
 } from './FileManager.types';
 
-const useDataSource = (path: string, getResourceFunc: (string)=> Promise<IAPIRequest>): useDirectoryContentsHookResponse =>{
-  const [data,setData] = useState([])
+const useDataSource = (path: string, getResourceFunc: (path: string)=> Promise<IAPIRequest>): useDirectoryContentsHookResponse =>{
+  const [data,setData] = useState<IFileNode[]>([])
   useEffect(()=>{
     fetchData();
   }, [path])
@@ -75,7 +75,7 @@ const getNodeIcon = (file: IFileNode)=>{
 
 
 function DefaultDirectoryItem(props: DisplayItem2Props){
-  const getDisplayName = (file: IFileNode, pwd: string, onClick: (string)=>void): ReactElement =>{
+  const getDisplayName = (file: IFileNode, pwd: string, onClick: (arg0: string)=>void): ReactElement =>{
     if (file.type === "Directory"){
       const outputPath = file.name === ".."? file.name :  `${file.name}/`
       const fullpath = (pwd === '/')? `\/${outputPath}`: `${pwd}/${outputPath}`;
@@ -271,7 +271,7 @@ export function FileManager({path, DirectoryItem, BreadCrumbComponent, resourceG
             loading ?
                 <LoadingSkeleton/> :
                 <ListOfFiles
-                    files={files}
+                    files={files ?? []}
                     pwd={pwd}
                     onClick={setPwd}
                     DisplayDirectoryItemWidget={DirectoryItemUsed}

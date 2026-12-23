@@ -41,7 +41,7 @@ const DateTimeSubmittedData = ({submitted}: { submitted: string}) =>{
 
 const AbortButton = ({jobId, onAbortRequested}: {jobId: string, onAbortRequested: (jobId: string)=>void}) => {
     const [disabled, setDisabled] = useState(false)
-    const handleAbortJob = (jobId) =>{
+    const handleAbortJob = (jobId: string) =>{
 
         setDisabled(true)
         axios.get(`/api/jobAbort?job_id=${jobId}`)
@@ -57,7 +57,7 @@ interface ManageJobsProps extends PageProps{
     useSingleJobStatusHook: (jobId: string| null) => IJobStatusHookData;
 }
 export default function ManageJobs({jobId, useAllJobsStatusHook, useSingleJobStatusHook, onStatusMessage}: ManageJobsProps){
-    const [selectedJobId, setSelectedJobId] = useState<string|null>(jobId)
+    const [selectedJobId, setSelectedJobId] = useState<string|null>(jobId ?? null)
     const jobsStatus = useAllJobsStatusHook()
     
     const dialogRef = useRef<SharedJobProgressDialogRef>(null)
@@ -83,7 +83,7 @@ export default function ManageJobs({jobId, useAllJobsStatusHook, useSingleJobSta
     const widgetBody =(
         <>
             {
-                jobsStatus.data.map((jobsStatus)=> {
+                jobsStatus.data!.map((jobsStatus)=> {
                     const data = {
                         "submitted": jobsStatus.time_submitted,
                         "name": jobsStatus.job.workflow.name,
@@ -121,7 +121,7 @@ export default function ManageJobs({jobId, useAllJobsStatusHook, useSingleJobSta
                                                     <AbortButton
                                                         jobId={jobsStatus.job_id}
                                                         onAbortRequested={()=> {
-                                                            onStatusMessage(`Abort requested for ${jobsStatus.job_id}`)
+                                                            onStatusMessage?.(`Abort requested for ${jobsStatus.job_id}`)
                                                         }
                                                     }/>)
                                             }

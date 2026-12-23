@@ -123,7 +123,7 @@ describe('DirectorySelect', () => {
     })
     test('existing text is passed to hook', async () => {
         const mockFetchingHook = jest.fn((path: string) => {
-            const data = {
+            const data: Record<string, any> = {
                 '/': {
                     path: '/',
                     contents: [

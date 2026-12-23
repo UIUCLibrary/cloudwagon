@@ -232,7 +232,8 @@ describe('DirectorySelectDialog', ()=>{
         })
       }
       render(<DirectorySelectDialog show={true} startingPath={null} ref={ref} fetchingFunction={fetchingFunction}/>)
-      await waitFor(()=>expect(ref.current.selectedPath).toBeNull())
+      expect(ref.current).not.toBeNull()
+      await waitFor(()=>expect(ref.current!.selectedPath).toBeNull())
       expect(errorConsole).toHaveBeenCalled()
     })
     test('selectedPath ref no click with data hook defaults to data path value', async ()=>{
@@ -261,7 +262,8 @@ describe('DirectorySelectDialog', ()=>{
       render(
           <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
       )
-      await waitFor(()=>expect(ref.current.selectedPath).toBe('/some_path'))
+      expect(ref.current).not.toBeNull()
+      await waitFor(()=>expect(ref.current!.selectedPath).toBe('/some_path'))
     })
     test('cwd is is based on the value', async ()=>{
       const fetchingFunction = (path: string): Promise<IAPIDirectoryContents> => {
@@ -290,7 +292,8 @@ describe('DirectorySelectDialog', ()=>{
       render(
           <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
       )
-      await waitFor(()=>expect(ref.current.currentPath).toBe('/some_path'))
+      expect(ref.current).not.toBeNull();
+      await waitFor(()=>expect(ref.current!.currentPath).toBe('/some_path'))
 
     })
     test('selectedPath ref', async ()=>{
@@ -324,12 +327,13 @@ describe('DirectorySelectDialog', ()=>{
 
       await waitFor(()=>expect(screen.getByRole('gridcell', {name: 'more'})).toBeInTheDocument())
       fireEvent.click(screen.getByRole('gridcell', {name: 'more'}))
-      expect(ref.current.selectedPath).toBe('/more')
+      expect(ref.current).not.toBeNull()
+      expect(ref.current!.selectedPath).toBe('/more')
     })
   })
   test('dialog on close does not retain value', async ()=>{
     const fetchingFunction = (path: string) => {
-      const data = {
+      const data: Record<string, any> = {
         '/': {
           path: '/',
           contents: [
@@ -387,8 +391,9 @@ describe('DirectorySelectDialog', ()=>{
     await waitFor(()=>fireEvent.doubleClick(screen.getByRole('gridcell', {name: 'some_path'})))
     await waitFor(()=>expect(screen.getByRole('gridcell', {name: 'more'})).toBeVisible())
     fireEvent.click(screen.getByRole('button', {name: 'Cancel'}))
-    expect(ref.current.selectedPath).toBeNull()
-    expect(ref.current.currentPath).toBeNull()
+    expect(ref.current).not.toBeNull()
+    expect(ref.current!.selectedPath).toBeNull()
+    expect(ref.current!.currentPath).toBeNull()
       // return expect(screen.getByRole('cell', {name: 'some_path'})).toBeVisible()
     // })
   })

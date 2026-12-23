@@ -5,7 +5,7 @@ import Breadcrumbs from '@mui/material/Breadcrumbs';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import {IRoute} from './Widgets.types';
 
-export default function CurrentPath({selected, onGotoParent}){
+export default function CurrentPath({selected, onGotoParent}: {selected: string | null, onGotoParent: (path: string)=>void}){
   const breadcrumbs = selected ? splitRoutes(selected).map((route: IRoute, index) => {
     return <Link
         key={index}

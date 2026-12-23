@@ -58,7 +58,7 @@ const buildInfoItems = (data: SystemInfoData | null)=>{
 }
 
 export interface SystemInfoProps extends PageProps{
-    useServerDataHook: ()=>{loading: boolean, data: SystemInfoData, error: unknown}
+    useServerDataHook: ()=>{loading: boolean, data: SystemInfoData | null, error: unknown}
 }
 export default function SystemInfo({useServerDataHook}: SystemInfoProps){
     const serverData = useServerDataHook()

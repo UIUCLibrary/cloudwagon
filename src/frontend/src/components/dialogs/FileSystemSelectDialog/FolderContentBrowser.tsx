@@ -88,10 +88,14 @@ interface FileSystemContentProps {
   onDoubleClick?: (item: IFile)=> void
 }
 
-const directoryAreOnlyEnabled = (params:  GridCellParams<IFile, GridValidRowModel>, filter: (IFile)=>boolean): string=>{
+const directoryAreOnlyEnabled = (params:  GridCellParams<IFile, GridValidRowModel>, filter?: (arg0: IFile)=>boolean): string=>{
   if (params.field === 'name') {
     if (params.row.type !== "Directory"){
-      if (!filter(params.row as IFile)) {
+      if(filter){
+        if (!filter(params.row as IFile)) {
+          return 'theme-disabled'
+        }
+      } else {
         return 'theme-disabled'
       }
     }
@@ -99,7 +103,7 @@ const directoryAreOnlyEnabled = (params:  GridCellParams<IFile, GridValidRowMode
   return ''
 }
 
-export const itemIsSelectable = (item: IFile, itemSelectionFilter?: (IFile)=> boolean): boolean => {
+export const itemIsSelectable = (item: IFile, itemSelectionFilter?: (arg0: IFile)=> boolean): boolean => {
   if (["..", '.'].includes(item.name)){
     return true
   }

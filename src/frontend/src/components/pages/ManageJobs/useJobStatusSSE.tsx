@@ -24,7 +24,7 @@ export const useJobStatusSSE = (url: string| null): IJobStatusHookData=>{
 
     const processData = (newData: ProgressData) =>{
         if ("logs" in newData){
-            setLogs([...logs, ...newData.logs])
+            setLogs([...logs, ...(newData.logs ?? [])])
             // const reversed = newData.logs.reverse()
             // setLogs([...reversed, ...logs])
         }
@@ -35,7 +35,7 @@ export const useJobStatusSSE = (url: string| null): IJobStatusHookData=>{
         if (sse.data){
             processData(sse.data)
             if (
-                ('job_status' in sse.data) &&
+                ('job_status' in sse.data) && sse.data.job_status &&
                 (["success", "failure"].includes(sse.data.job_status))
             ){
                 sse.stop()

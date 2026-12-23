@@ -170,21 +170,26 @@ describe('SubmitJob', () => {
         ]
     )(
         'skeletons shown for the Settings when metadata is loading is %s',
-        (loading: boolean, data: WorkflowDetails , testId: string, expected)=>{
-        render(
-            <SubmitJob
-                workflowName='Dummy Workflow'
-                useWorkflowsListHook={()=>({loading: false, data: [{id: 1, name: "Dummy Workflow"}], error: null})}
-                useWorkflowMetadataHook={()=>(
-                    {loading: loading, data: data, errors: null}
-                )}
-            />
-        );
-        fireEvent.mouseDown(screen.getByLabelText("Workflow"))
-        fireEvent.click(screen.getByRole("option", {name: "Dummy Workflow"}))
-        const expected_result = expect(screen.queryByTestId(testId))
-        expected ? expected_result.toBeInTheDocument(): expected_result.not.toBeInTheDocument()
-    })
+        (loading: boolean, data: WorkflowDetails | null , testId: string, expected: boolean)=>{
+            render(
+                <SubmitJob
+                    workflowName='Dummy Workflow'
+                    useWorkflowsListHook={()=>({loading: false, data: [{id: 1, name: "Dummy Workflow"}], error: null})}
+                    useWorkflowMetadataHook={()=>(
+                        {loading: loading, data: data, errors: null}
+                    )}
+                />
+            );
+            fireEvent.mouseDown(screen.getByLabelText("Workflow"))
+            fireEvent.click(screen.getByRole("option", {name: "Dummy Workflow"}))
+            const expected_result = expect(screen.queryByTestId(testId))
+            if (expected) {
+                expected_result.toBeInTheDocument()
+            } else {
+                expected_result.not.toBeInTheDocument()
+            }
+        }
+    )
 })
 
 describe('WorkflowParams', () => {
