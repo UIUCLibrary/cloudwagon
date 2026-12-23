@@ -65,7 +65,11 @@ export const useDirectoryContents = (path: string | null, active: boolean, fetch
                         setLoading(false);
                     })
             } catch (error) {
-                setError(error)
+                if (error instanceof Error) {
+                    setError(error)
+                } else {
+                    console.error("An unexpected error occurred:", String(error));
+                }
             }
         }
     }

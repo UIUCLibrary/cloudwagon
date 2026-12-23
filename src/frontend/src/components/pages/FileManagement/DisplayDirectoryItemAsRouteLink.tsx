@@ -21,7 +21,7 @@ export const getNodeIcon = (file: IFileNode)=>{
 export interface DisplayItem2Props {
     file: IFileNode,
     pwd: string,
-    onClick: (string)=>void
+    onClick: (arg0: string)=>void
 }
 export const getDisplay = (file: IFileNode): string => {
     if (file.type === "Directory") {
@@ -49,7 +49,7 @@ export const getUrl = (file: IFileNode): string => {
 }
 
 export default function DisplayDirectoryItemAsRouteLink(props: DisplayItem2Props){
-    const getLine = (file: IFileNode, onClick: (string)=>void): ReactElement =>{
+    const getLine = (file: IFileNode, onClick: (arg0: string)=>void): ReactElement =>{
         if (file.type === "Directory"){
             const outputPath = getUrl(file)
             const fullpath = `${props.pwd}/${outputPath}`

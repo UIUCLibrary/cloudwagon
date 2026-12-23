@@ -16,7 +16,8 @@ describe('FileSystemContent', ()=>{
             ref={ref}
         />
     )
-    expect(ref.current.rowCount).toBe(0)
+    expect(ref.current).not.toBeNull()
+    expect(ref.current!.rowCount).toBe(0)
   })
   test('simple item render', ()=>{
     render(
@@ -70,7 +71,7 @@ describe('FileSystemContent', ()=>{
     const dummyRow = screen.getByRole('row', {name: "dummy Directory"})
     fireEvent.click(dummyRow)
     fireEvent.dblClick(dummyRow)
-    expect(handleItemAccepted).toBeCalledWith(files[0])
+    expect(handleItemAccepted).toHaveBeenCalledWith(files[0])
   })
   test('test item sellected callback', ()=>{
     const files: IFile[] = [
@@ -92,7 +93,7 @@ describe('FileSystemContent', ()=>{
     )
     const dummyRow = screen.getByRole('row', {name: "dummy Directory"})
     fireEvent.click(dummyRow)
-    expect(handleItemSelected).toBeCalledWith(files[0])
+    expect(handleItemSelected).toHaveBeenCalledWith(files[0])
   })
   test('select row', ()=>{
     const files: IFile[] = [
@@ -149,8 +150,9 @@ describe('FileSystemContent', ()=>{
         />
     )
     fireEvent.click(screen.getByRole('row', {name: "bar Directory"}))
+    expect(ref.current).not.toBeNull()
     expect(
-          ref.current.rowCount
+          ref.current!.rowCount
     ).toBe(2)
   })
   test('The ref points selectedItem item after row has been clicked', ()=>{
@@ -178,8 +180,9 @@ describe('FileSystemContent', ()=>{
             loading={false}
         />
     )
-    expect(contentRef.current.selectedItem).toBeNull()
+    expect(contentRef.current).not.toBeNull()
+    expect(contentRef.current!.selectedItem).toBeNull()
     fireEvent.click(screen.getByRole('row', {name: "bar Directory"}))
-    expect(contentRef.current.selectedItem).toBe(files[1])
+    expect(contentRef.current!.selectedItem).toBe(files[1])
   })
 })

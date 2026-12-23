@@ -28,8 +28,9 @@ describe('FileSystemSelectDialog', ()=>{
                     show={true}
                 />
             )
+            expect(dummyRef.current).not.toBeNull()
             await waitFor(() =>{
-                expect(dummyRef.current.selectedItem.path).toBeNull()
+                expect(dummyRef.current!.selectedItem).toBeNull()
             })
         })
         test('selectedItem defaults to current working directory', async ()=>{
@@ -42,8 +43,10 @@ describe('FileSystemSelectDialog', ()=>{
                     show={true}
                 />
             )
+            expect(dummyRef.current).not.toBeNull()
+            expect(dummyRef.current!.selectedItem).not.toBeNull()
             await waitFor(() =>{
-                expect(dummyRef.current.selectedItem.path).toBe('/')
+                expect(dummyRef.current!.selectedItem!.path).toBe('/')
             })
         })
         test('selectedItem selection', async ()=>{
@@ -67,8 +70,10 @@ describe('FileSystemSelectDialog', ()=>{
                 />
             )
             fireEvent.click(screen.getByRole('gridcell', {name: "123"}))
+            expect(dummyRef.current).not.toBeNull()
+            expect(dummyRef.current!.selectedItem).not.toBeNull()
             await waitFor(() =>{
-                expect(dummyRef.current.selectedItem.name).toBe("123")
+                expect(dummyRef.current!.selectedItem!.name).toBe("123")
             })
         })
     })

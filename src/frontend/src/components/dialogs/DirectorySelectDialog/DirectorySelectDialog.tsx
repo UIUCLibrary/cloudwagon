@@ -48,7 +48,7 @@ export const DirectorySelectDialog = forwardRef((
     const [openDialog, setOpenDialog] = useState(false)
     const handelAxiosErrors = (error: AxiosError) =>{
         console.error(error.response)
-        if (error.response.status === 400){
+        if (error.response?.status === 400){
             setCwd('/')
         }
     }
@@ -93,7 +93,7 @@ export const DirectorySelectDialog = forwardRef((
             ref={ref}
             loading={contentGetter.loading}
             title={"Select a Directory"}
-            cwd={cwd}
+            cwd={cwd ?? undefined}
             show={show}
             selectionLabel={'Selected Directory:'}
             onClose={() => {
@@ -103,7 +103,7 @@ export const DirectorySelectDialog = forwardRef((
                     onClose()
                 }
             }}
-            folderContent={folderContent}
+            folderContent={folderContent ?? undefined}
             onAccepted={(item) => {
                 if (onAccepted) {
                     if (onAccepted) {
@@ -119,15 +119,17 @@ export const DirectorySelectDialog = forwardRef((
                 }
             }}
         >
-            <NewDirectoryDialog
-                path={cwd}
-                open={openDialog}
-                onCreate={(name: string, location: string) => handleNewFolderRequest(name.trim(), location)}
-                onClose={() => {
-                    setCwd(null)
-                    setOpenDialog(false)
-                }}
-            />
+            {cwd ?
+                <NewDirectoryDialog
+                    path={cwd}
+                    open={openDialog}
+                    onCreate={(name: string, location: string) => handleNewFolderRequest(name.trim(), location)}
+                    onClose={() => {
+                        setCwd(null)
+                        setOpenDialog(false)
+                    }}
+                />: <></>
+            }
             <CurrentPath selected={cwd} onGotoParent={setCwd}/>
             <FileSystemDialogMenuBar onRefresh={contentGetter.refresh}>
                 <CreateNewDirectoryAction onTriggered={() => setOpenDialog(true)}/>

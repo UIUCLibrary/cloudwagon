@@ -11,7 +11,7 @@ import FileOpenIcon from '@mui/icons-material/FileOpen';
 import {
     FileSelectDialog
 } from '../dialogs/FileSelectDialog/FileSelectDialog.tsx';
-import {TextFieldProps} from '@mui/material/TextField/TextField';
+import {TextFieldProps} from '@mui/material/TextField';
 
 
 export const FileSelect = forwardRef(

@@ -34,7 +34,7 @@ describe('DirectorySelectDialog', ()=>{
       }
       return Promise.resolve(data)
     }
-    await waitFor(()=>render(<DirectorySelectDialog show={true} startingPath={'/'} fetchingFunction={fetchingFunction}/>))
+    render(<DirectorySelectDialog show={true} startingPath={'/'} fetchingFunction={fetchingFunction}/>)
     await waitFor(()=>expect(screen.getByRole('heading', {name: 'Select a Directory'})).toBeVisible())
   })
   test('handleClose is called when clicked the x in top', async ()=>{
@@ -61,9 +61,10 @@ describe('DirectorySelectDialog', ()=>{
       return Promise.resolve(data)
     }
     const handleClose = jest.fn()
-    await waitFor(()=>render(<DirectorySelectDialog show={true} onClose={handleClose} startingPath={'/'} fetchingFunction={fetchingFunction}/>))
+    render(<DirectorySelectDialog show={true} onClose={handleClose} startingPath={'/'}
+                                  fetchingFunction={fetchingFunction}/>)
     await waitFor(()=>fireEvent.click(screen.getByTestId('CloseIcon')))
-    expect(handleClose).toBeCalled()
+    expect(handleClose).toHaveBeenCalled()
   })
   test('onRejected called when clicked cancel', async ()=>{
     const handleRejected = jest.fn()
@@ -89,12 +90,15 @@ describe('DirectorySelectDialog', ()=>{
       }
       return Promise.resolve(data)
     }
-    await waitFor(()=>render(
-        <DirectorySelectDialog show={true} startingPath={'/'} onRejected={handleRejected} fetchingFunction={fetchingFunction}/>
-    ))
+    render(
+        <DirectorySelectDialog show={true} startingPath={'/'} onRejected={handleRejected}
+                               fetchingFunction={fetchingFunction}/>
+    )
     // const errorConsole = jest.spyOn(console, 'error').mockImplementation(() => {});
-    await waitFor(()=>fireEvent.click(screen.getByRole('button', {name: 'Cancel'})))
-    expect(handleRejected).toBeCalled()
+    fireEvent.click(screen.getByRole('button', {name: 'Cancel'}))
+    await waitFor(()=> {
+      expect(handleRejected).toHaveBeenCalled()
+    })
   })
   test('render data', async ()=>{
     const fetchingFunction = (path: string): Promise<IAPIDirectoryContents> => {
@@ -227,8 +231,9 @@ describe('DirectorySelectDialog', ()=>{
           ]
         })
       }
-      await waitFor(()=>render(<DirectorySelectDialog show={true} startingPath={null} ref={ref} fetchingFunction={fetchingFunction}/>))
-      await waitFor(()=>expect(ref.current.selectedPath).toBeNull())
+      render(<DirectorySelectDialog show={true} startingPath={null} ref={ref} fetchingFunction={fetchingFunction}/>)
+      expect(ref.current).not.toBeNull()
+      await waitFor(()=>expect(ref.current!.selectedPath).toBeNull())
       expect(errorConsole).toHaveBeenCalled()
     })
     test('selectedPath ref no click with data hook defaults to data path value', async ()=>{
@@ -254,13 +259,11 @@ describe('DirectorySelectDialog', ()=>{
         })
       }
       const ref = createRef<FileSystemSelectDialogRef>()
-      await waitFor(()=>{
-
-        render(
-            <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
-        )
-      })
-      await waitFor(()=>expect(ref.current.selectedPath).toBe('/some_path'))
+      render(
+          <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
+      )
+      expect(ref.current).not.toBeNull()
+      await waitFor(()=>expect(ref.current!.selectedPath).toBe('/some_path'))
     })
     test('cwd is is based on the value', async ()=>{
       const fetchingFunction = (path: string): Promise<IAPIDirectoryContents> => {
@@ -286,13 +289,11 @@ describe('DirectorySelectDialog', ()=>{
         return Promise.resolve(data)
       }
       const ref = createRef<FileSystemSelectDialogRef>()
-      await waitFor(()=>{
-
-        render(
-            <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
-        )
-      })
-      await waitFor(()=>expect(ref.current.currentPath).toBe('/some_path'))
+      render(
+          <DirectorySelectDialog show={true} ref={ref} startingPath={'/some_path'} fetchingFunction={fetchingFunction}/>
+      )
+      expect(ref.current).not.toBeNull();
+      await waitFor(()=>expect(ref.current!.currentPath).toBe('/some_path'))
 
     })
     test('selectedPath ref', async ()=>{
@@ -326,12 +327,13 @@ describe('DirectorySelectDialog', ()=>{
 
       await waitFor(()=>expect(screen.getByRole('gridcell', {name: 'more'})).toBeInTheDocument())
       fireEvent.click(screen.getByRole('gridcell', {name: 'more'}))
-      expect(ref.current.selectedPath).toBe('/more')
+      expect(ref.current).not.toBeNull()
+      expect(ref.current!.selectedPath).toBe('/more')
     })
   })
   test('dialog on close does not retain value', async ()=>{
     const fetchingFunction = (path: string) => {
-      const data = {
+      const data: Record<string, any> = {
         '/': {
           path: '/',
           contents: [
@@ -389,8 +391,9 @@ describe('DirectorySelectDialog', ()=>{
     await waitFor(()=>fireEvent.doubleClick(screen.getByRole('gridcell', {name: 'some_path'})))
     await waitFor(()=>expect(screen.getByRole('gridcell', {name: 'more'})).toBeVisible())
     fireEvent.click(screen.getByRole('button', {name: 'Cancel'}))
-    expect(ref.current.selectedPath).toBeNull()
-    expect(ref.current.currentPath).toBeNull()
+    expect(ref.current).not.toBeNull()
+    expect(ref.current!.selectedPath).toBeNull()
+    expect(ref.current!.currentPath).toBeNull()
       // return expect(screen.getByRole('cell', {name: 'some_path'})).toBeVisible()
     // })
   })

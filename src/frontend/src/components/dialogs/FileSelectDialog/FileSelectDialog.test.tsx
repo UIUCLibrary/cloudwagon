@@ -6,7 +6,7 @@ import {render, screen, waitFor} from "@testing-library/react";
 describe('FileSelectDialog', ()=>{
   test('d', async ()=>{
     const fetchingFunction = (path: string): Promise<IAPIDirectoryContents> =>{
-      const data = {
+      const data: Record<string, any> = {
         '/': {
           path: '/',
           contents: [

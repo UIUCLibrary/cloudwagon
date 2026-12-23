@@ -6,10 +6,7 @@ import InputLabel from '@mui/material/InputLabel';
 import Select, {SelectChangeEvent} from '@mui/material/Select';
 
 export const SelectOption: FC<APIWidgetData> = ({label, parameters, required}) => {
-  const [value, setValue] = useState(
-      Object.prototype.hasOwnProperty.call(parameters, 'defaultValue') ? parameters['defaultValue'] : ''
-      // parameters.hasOwnProperty('defaultValue') ? parameters['defaultValue'] : ''
-  );
+  const [value, setValue] = useState((parameters && parameters.defaultValue)? parameters.defaultValue : '');
   const id = useId();
   if (!parameters) {
     return (

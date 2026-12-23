@@ -202,7 +202,7 @@ export const FileSystemSelectDialog =  forwardRef((props: FileSystemSelectDialog
         } else {
             path = cwd
         }
-        setSelectedItem({path: path, name: '', type: "Directory", size: null})
+        setSelectedItem(path ? {path: path, name: '', type: "Directory", size: null} : null)
         }, [cwd]
     )
     useImperativeHandle(ref, ()=>{
@@ -227,7 +227,7 @@ export const FileSystemSelectDialog =  forwardRef((props: FileSystemSelectDialog
     }
     const handleAccept = () => {
         handleClose();
-        if (props.onAccepted){
+        if (props.onAccepted && selectedItem){
             props.onAccepted(selectedItem)
         }
     }

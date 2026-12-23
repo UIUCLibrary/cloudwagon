@@ -102,9 +102,7 @@ describe('FileManager', ()=>{
         ]
       })
     }
-    await waitFor(()=> {
-      render(<FileManager path='/' resourceGetter={dataGetter}/>)
-    })
+    render(<FileManager path='/' resourceGetter={dataGetter}/>)
     await waitFor(()=>expect(screen.getByText("something.png")).toBeInTheDocument())
   })
 })

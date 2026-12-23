@@ -31,6 +31,6 @@ describe('JobProgressDialog', ()=>{
         const handleClose = jest.fn()
         render(<JobProgressDialog title={'dummy'} progress={0} show={true} onClose={handleClose}/>)
         fireEvent.click(screen.getByRole('button', {name: 'close'}))
-        expect(handleClose).toBeCalled()
+        expect(handleClose).toHaveBeenCalled()
     })
 })

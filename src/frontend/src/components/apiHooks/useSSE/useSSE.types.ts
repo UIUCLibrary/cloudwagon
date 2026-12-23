@@ -1,5 +1,5 @@
 export interface UseSSEHookData<T> {
-    data: T;
+    data: T | null;
     loading: boolean;
     error: unknown;
     isOpen: boolean;

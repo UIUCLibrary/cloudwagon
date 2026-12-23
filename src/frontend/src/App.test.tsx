@@ -34,7 +34,7 @@ describe('SpeedwagonApp', ()=>{
         }
         return Promise.reject()
     })
-    mockedUseAxios.mockImplementation((url)=>{
+    mockedUseAxios.mockImplementation((url: string)=>{
         switch (url) {
             case "/api/list_workflows":
                 return {loading: false, data: {workflows: loadedWorkflows}, error: null}

@@ -32,11 +32,11 @@ export const SharedJobProgressDialog = forwardRef<SharedJobProgressDialogRef, Sh
                     if (jobStatus.data.job_id){
                         setDialogTitle(`Job: "${jobStatus.data.job_id}"`)
                     }
-                    setLogs(jobStatus.data.logs.map(log=>log.msg).join('\n'))
-                    if (jobStatus.data.currentTask != currentTask){
+                    setLogs(jobStatus.data.logs!.map(log=>log.msg).join('\n'))
+                    if (jobStatus.data.currentTask && jobStatus.data.currentTask != currentTask){
                         setCurrentTask(jobStatus.data.currentTask)
                     }
-                    if (jobStatus.data.progress !== progress){
+                    if (jobStatus.data.progress && jobStatus.data.progress !== progress){
                         setProgress(jobStatus.data.progress)
                     }
                 }
@@ -72,7 +72,7 @@ export const SharedJobProgressDialog = forwardRef<SharedJobProgressDialogRef, Sh
                 progress={progress}
                 show={visible}
                 logs={logs}
-                currentTaskDescription={currentTask}
+                currentTaskDescription={currentTask ?? undefined}
                 onClose={handleCloseDialogWindow}
             />
         )

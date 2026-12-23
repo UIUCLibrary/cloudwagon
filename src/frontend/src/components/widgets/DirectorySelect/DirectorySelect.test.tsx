@@ -53,7 +53,7 @@ describe('DirectorySelect', () => {
         })
         fireEvent.click(screen.getByText('Cancel'))
         await waitFor(() => {
-            expect(onRejected).toBeCalled();
+            expect(onRejected).toHaveBeenCalled();
         })
     })
     describe('callbacks', () => {
@@ -66,7 +66,7 @@ describe('DirectorySelect', () => {
             fireEvent.click(screen.getByText('t2'));
             expect(screen.getByLabelText('selected path')).toHaveTextContent("t2")
             fireEvent.click(screen.getByText('Accept'));
-            await waitFor(() => expect(onAccepted).toBeCalled());
+            await waitFor(() => expect(onAccepted).toHaveBeenCalled());
         })
         test('Cancel button calls onRejected', async () => {
             render(element)
@@ -76,23 +76,22 @@ describe('DirectorySelect', () => {
             fireEvent.click(screen.getByText('t2'));
             expect(screen.getByLabelText('selected path')).toHaveTextContent("t2")
             fireEvent.click(screen.getByText('Cancel'));
-            await waitFor(() => expect(onRejected).toBeCalled());
+            await waitFor(() => expect(onRejected).toHaveBeenCalled());
 
         })
     })
     describe('open dialog is reset dialog after close', () => {
         test('resets the directory name', async () => {
-            await waitFor(() => render(element))
-
-            const browseButton = await screen.getByRole('button', {name: /browse/})
+            render(element)
+            const browseButton = screen.getByRole('button', {name: /browse/})
             fireEvent.click(browseButton);
             expect(screen.getByRole('dialog')).toBeVisible()
             await waitFor(() => expect(screen.getByText('t2')).toBeVisible());
             fireEvent.click(screen.getByText('t2'));
             expect(screen.getByLabelText('selected path')).toHaveTextContent("t2")
             fireEvent.click(screen.getByText('Cancel'));
-            await waitFor(() => expect(onRejected).toBeCalled());
-            await waitFor(() => fireEvent.click(browseButton))
+            await waitFor(() => expect(onRejected).toHaveBeenCalled());
+            fireEvent.click(browseButton)
             await waitFor(() => expect(screen.getByRole('dialog')).toBeVisible())
             expect(screen.getByLabelText('selected path')).not.toHaveTextContent("t2")
         })
@@ -100,31 +99,31 @@ describe('DirectorySelect', () => {
         test('current path does not change', async () => {
             render(element)
             const browseButton = screen.getByRole('button', {name: /browse/})
-            await waitFor(() => fireEvent.click(browseButton));
+            fireEvent.click(browseButton);
             await waitFor(() => expect(screen.getByRole('dialog')).toBeVisible())
             const workingPathDisplay = screen.getByLabelText('working path')
             expect(workingPathDisplay).toHaveTextContent("/")
             fireEvent.click(screen.getByText('Cancel'));
-            await waitFor(() => expect(onRejected).toBeCalled());
-            await waitFor(() => fireEvent.click(browseButton));
+            await waitFor(() => expect(onRejected).toHaveBeenCalled());
+            fireEvent.click(browseButton);
             await waitFor(() => expect(workingPathDisplay).toHaveTextContent("/"))
         })
     })
     test('cancel dialog reverts text', async () => {
         render(element)
         const textBox = screen.getByRole('textbox', {name: 'tester'})
+        fireEvent.change(textBox, {target: {value: '/t2'}})
         await waitFor(() => {
-            fireEvent.change(textBox, {target: {value: '/t2'}})
             return expect(textBox).toHaveValue('/t2')
         })
-        await waitFor(() => fireEvent.click(screen.getByRole('button', {name: /browse/})));
+        fireEvent.click(screen.getByRole('button', {name: /browse/}));
         await waitFor(() => expect(screen.getByRole('dialog')).toBeVisible())
         fireEvent.click(screen.getByRole('button', {name: 'Cancel'}));
         expect(textBox).toHaveValue('/t2')
     })
     test('existing text is passed to hook', async () => {
         const mockFetchingHook = jest.fn((path: string) => {
-            const data = {
+            const data: Record<string, any> = {
                 '/': {
                     path: '/',
                     contents: [
@@ -154,10 +153,10 @@ describe('DirectorySelect', () => {
                 parameters={{'selections': []}}
             />
         )
-        await waitFor(()=>fireEvent.change(screen.getByRole('textbox', {name: 'tester'}), {target: {value: '/someFolder'}}))
+        fireEvent.change(screen.getByRole('textbox', {name: 'tester'}), {target: {value: '/someFolder'}})
         expect(screen.getByRole('textbox', {name: 'tester'})).toHaveValue('/someFolder')
-        await waitFor(() => fireEvent.click(screen.getByRole('button', {name: /browse/})));
-        await waitFor(() => expect(mockFetchingHook).toBeCalledWith('/someFolder'))
+        fireEvent.click(screen.getByRole('button', {name: /browse/}));
+        await waitFor(() => expect(mockFetchingHook).toHaveBeenCalledWith('/someFolder'))
     })
     describe('hook calling', () => {
         test('hook not called if dialog box not opened', () => {
@@ -177,7 +176,7 @@ describe('DirectorySelect', () => {
                     parameters={{'selections': []}}
                 />
             )
-            expect(mockFetchingHook).not.toBeCalled()
+            expect(mockFetchingHook).not.toHaveBeenCalled()
         })
         test('hook called if dialog box is opened',  async () => {
             const mockFetchingHook = jest.fn<(path: string) => Promise<IAPIDirectoryContents>>().mockResolvedValue({
@@ -196,9 +195,9 @@ describe('DirectorySelect', () => {
                     parameters={{'selections': []}}
                 />
             )
-            expect(mockFetchingHook).not.toBeCalled()
-            await waitFor(()=>fireEvent.click(screen.getByRole('button', {name: /browse/})));
-            await waitFor(()=>expect(mockFetchingHook).toBeCalled());
+            expect(mockFetchingHook).not.toHaveBeenCalled()
+            fireEvent.click(screen.getByRole('button', {name: /browse/}));
+            await waitFor(()=>expect(mockFetchingHook).toHaveBeenCalled());
         })
     })
 })

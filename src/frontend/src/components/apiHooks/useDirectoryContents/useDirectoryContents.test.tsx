@@ -10,7 +10,7 @@ describe('useDirectoryContents', ()=>{
         test('when not active, fetchingFunction is not called', ()=>{
             const fetchFunction = jest.fn()
             renderHook(()=>useDirectoryContents('/', false, fetchFunction))
-            expect(fetchFunction).not.toBeCalled()
+            expect(fetchFunction).not.toHaveBeenCalled()
         })
     })
     describe('fetching', ()=>{
@@ -105,7 +105,7 @@ describe('useDirectoryContents', ()=>{
             )
             const {result} = renderHook(()=>useDirectoryContents('/', true, fetchFunction))
             expect(result.current.error).not.toBeNull()
-            expect(result.current.error.message).toEqual('something bad happened')
+            expect(result.current.error!.message).toEqual('something bad happened')
         })
     })
 })

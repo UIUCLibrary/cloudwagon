@@ -34,11 +34,12 @@ export const FileSelectDialog = forwardRef((
             }
         }
     }, [contentGetter.contents, show])
-    const filesOnlySelectable = (item: IFile): boolean => {
-        if (item.type === "Directory") {
+    const filesOnlySelectable = (item: IFile | null): boolean => {
+        if (!item) {
             return false
         }
-        return true
+        return item.type !== "Directory";
+
     }
     const handleNewFolderRequest = async (name: string, location: string): Promise<AxiosResponse> => {
         return new Promise((resolve, reject) => {
@@ -57,7 +58,7 @@ export const FileSelectDialog = forwardRef((
             ref={ref}
             loading={contentGetter.loading}
             title={"Select a File"}
-            cwd={cwd}
+            cwd={cwd ?? undefined}
             show={show}
             selectionLabel={'Selected File:'}
             onClose={() => {
@@ -67,7 +68,7 @@ export const FileSelectDialog = forwardRef((
                     onClose()
                 }
             }}
-            folderContent={folderContent}
+            folderContent={folderContent ?? undefined}
             onAccepted={(item) => {
                 if (onAccepted) {
                     if (onAccepted) {
@@ -83,15 +84,17 @@ export const FileSelectDialog = forwardRef((
                 }
             }}
         >
-            <NewDirectoryDialog
-                path={cwd}
-                open={openDialog}
-                onCreate={(name: string, location: string) => handleNewFolderRequest(name.trim(), location)}
-                onClose={() => {
-                    setCwd(null)
-                    setOpenDialog(false)
-                }}
-            />
+            {cwd ?
+                <NewDirectoryDialog
+                    path={cwd}
+                    open={openDialog}
+                    onCreate={(name: string, location: string) => handleNewFolderRequest(name.trim(), location)}
+                    onClose={() => {
+                        setCwd(null)
+                        setOpenDialog(false)
+                    }}
+                />: <></>
+            }
             <CurrentPath selected={cwd} onGotoParent={setCwd}/>
             <FileSystemDialogMenuBar onRefresh={contentGetter.refresh}>
                 <CreateNewDirectoryAction onTriggered={() => setOpenDialog(true)}/>

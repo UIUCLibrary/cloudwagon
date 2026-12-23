@@ -3,12 +3,12 @@ import {IFile} from '../../widgets';
 import {
   DataGrid, GridCellParams,
   GridColDef, GridRowClassNameParams,
-  GridRowParams,
+  GridRowParams, GridTreeNode,
   GridValidRowModel
 } from '@mui/x-data-grid';
 import {
   GridRenderCellParams
-} from '@mui/x-data-grid/models/params/gridCellParams';
+} from '@mui/x-data-grid';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import Box from '@mui/material/Box';
 import PortraitOutlinedIcon from '@mui/icons-material/PortraitOutlined';
@@ -88,10 +88,14 @@ interface FileSystemContentProps {
   onDoubleClick?: (item: IFile)=> void
 }
 
-const directoryAreOnlyEnabled = (params:  GridCellParams<IFile, GridValidRowModel>, filter: (IFile)=>boolean): string=>{
+const directoryAreOnlyEnabled = (params:  GridCellParams<GridValidRowModel, IFile, GridValidRowModel, GridTreeNode>, filter?: (arg0: IFile)=>boolean): string=>{
   if (params.field === 'name') {
     if (params.row.type !== "Directory"){
-      if (!filter(params.row as IFile)) {
+      if(filter){
+        if (!filter(params.row as IFile)) {
+          return 'theme-disabled'
+        }
+      } else {
         return 'theme-disabled'
       }
     }
@@ -99,7 +103,7 @@ const directoryAreOnlyEnabled = (params:  GridCellParams<IFile, GridValidRowMode
   return ''
 }
 
-export const itemIsSelectable = (item: IFile, itemSelectionFilter?: (IFile)=> boolean): boolean => {
+export const itemIsSelectable = (item: IFile, itemSelectionFilter?: (arg0: IFile)=> boolean): boolean => {
   if (["..", '.'].includes(item.name)){
     return true
   }
@@ -208,7 +212,7 @@ export const FolderContentBrowser = forwardRef(({loading, folderContent, itemSel
                 color: "text.primary",
               },
             }}
-            getCellClassName={(params:  GridCellParams<IFile, GridValidRowModel>): string=>{
+            getCellClassName={(params: GridCellParams<GridValidRowModel, IFile, GridValidRowModel, GridTreeNode>):string =>{
               return directoryAreOnlyEnabled(params, itemSelectionFilter)
             }}
             getRowClassName={fileRowClass}

@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {UseSSEHookData} from './useSSE.types.ts'
 
-const getStateChanges = (eventSource) => {
+const getStateChanges = (eventSource: EventSource) => {
     switch (eventSource.readyState){
         case eventSource.CONNECTING:
             return {
@@ -57,7 +57,7 @@ export function useSSE<Type>(
                 setData(parsedData)
             }
         } catch (e) {
-            setError(e)
+            setError(String(e))
             throw e
         }
     }

@@ -51,7 +51,7 @@ export const useSingleJobStatus = (jobId: string | null): IJobStatusHookData =>{
     useEffect(() => {
         if(sseHook && sseUrl){
             if (sseHook.data){
-                if ('logs' in sseHook.data){
+                if(sseHook.data.logs){
                     setLogs(sseHook.data.logs)
                 }
             }

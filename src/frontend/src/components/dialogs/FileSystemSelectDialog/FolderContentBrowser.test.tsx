@@ -43,7 +43,7 @@ describe('onlyCurrentAndParentsFolders', ()=>{
             () => {return false}
         ]
         ])('%s is %s', (item, expectedResult: boolean, itemSelectionFilter?)=>{
-        expect(itemIsSelectable(item, itemSelectionFilter)).toEqual(expectedResult)
+        expect(itemIsSelectable(item, itemSelectionFilter ?? undefined)).toEqual(expectedResult)
     })
 })
 
@@ -55,11 +55,11 @@ describe('handleBrowserInvalidSelection', ()=>{
         path: '/'
     }
     test('defaults does not throw an error', ()=>{
-        expect(()=>handleBrowserInvalidSelection(row)).not.toThrowError()
+        expect(()=>handleBrowserInvalidSelection(row)).not.toThrow()
     })
     test('calls callback if passed to function', ()=>{
         const handler = jest.fn();
         handleBrowserInvalidSelection(row, handler)
-        expect(handler).toBeCalled()
+        expect(handler).toHaveBeenCalled()
     })
 })
