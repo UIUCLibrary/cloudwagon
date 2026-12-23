@@ -7,7 +7,7 @@
     "@emotion/styled": "^11.13.5",
     "@mui/icons-material": "^7.3.11",
     "@mui/material": "^7.3.11",
-    "@mui/x-data-grid": "^7.22.3",
+    "@mui/x-data-grid": "^8.29.7",
     "@testing-library/react": "^16.0.1",
     "@testing-library/user-event": "^14.4.3",
     "@types/jest": "^29.0.3",
